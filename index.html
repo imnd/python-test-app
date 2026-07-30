@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ-ассистент бронирования</title>
+  <meta name="description"
+    content="Прототип интеграции ИИ с данными бронирования. Гость получает персонализированный ответ в зависимости от статуса паспорта." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="badge">✦ AI Booking Assistant</div>
+    <h1>Интеграция ИИ с бронированием</h1>
+    <p>Прототип: персонализированные ответы гостю в зависимости от статуса паспорта</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Booking status -->
+    <div class="card" id="card-booking">
+      <div class="card-label">📋 Данные бронирования</div>
+      <div class="booking-info">
+        <div class="booking-meta">
+          <div class="booking-title">Бронь #BK-2024-0801</div>
+          <div class="booking-sub">Заезд: 1 августа · Выезд: 5 августа · 1 гость</div>
+        </div>
+        <div class="status-pill passport-no" id="passport-toggle" onclick="togglePassport()"
+          title="Нажмите, чтобы изменить статус">
+          <div class="toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+          <div class="status-dot"></div>
+          <span class="status-text" id="status-text">Паспорт не получен</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Message -->
+    <div class="card" id="card-message">
+      <div class="card-label">💬 Сообщение гостя</div>
+      <textarea id="guest-message" class="msg-textarea" placeholder="Введите вопрос гостя..."></textarea>
+      <div class="quick-btns">
+        <span class="quick-btn" onclick="setMsg('Как мне заселиться?')">Как мне заселиться?</span>
+        <span class="quick-btn" onclick="setMsg('Что мне делать дальше?')">Что мне делать дальше?</span>
+        <span class="quick-btn" onclick="setMsg('Когда можно заехать?')">Когда можно заехать?</span>
+        <span class="quick-btn" onclick="setMsg('Как добраться до отеля?')">Как добраться до отеля?</span>
+      </div>
+    </div>
+
+    <!-- 3. Button -->
+    <button class="send-btn" id="ask-btn" onclick="askAI()">
+      <span class="btn-shimmer"></span>
+      ✨ Получить ответ ИИ
+    </button>
+    <p class="model-tag">
+      Модель: <strong>Llama 3.3 70B</strong> · Groq API
+    </p>
+
+    <!-- 4. Response -->
+    <div class="response-box" id="response-box">
+      <div class="response-header">
+        <div class="ai-icon">🤖</div>
+        Ответ ИИ-ассистента
+      </div>
+      <div class="response-body" id="response-body"></div>
+    </div>
+
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>
